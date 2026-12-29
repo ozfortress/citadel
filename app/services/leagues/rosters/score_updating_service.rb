@@ -72,11 +72,11 @@ module Leagues
 
       def match_results(match)
         if match.has_winner?
-          if match.winner_id == match.home_team_id
-            [:win, :loss]
-          else
-            [:loss, :win]
-          end
+          match.winner_id == match.home_team_id ? [:win, :loss] : [:loss, :win]
+        elsif match.total_home_team_round_wins > match.total_away_team_round_wins
+          [:win, :loss]
+        elsif match.total_home_team_round_wins < match.total_away_team_round_wins
+          [:loss, :win]
         else
           [:draw, :draw]
         end
